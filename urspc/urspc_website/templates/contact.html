@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - URSPC{% endblock %}
+
+{% block content %}
+<!-- Banner Section -->
+<section class="banner contact-banner">
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p>We’d love to hear from you!</p>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section">
+  <div class="container contact-grid">
+    <!-- Contact Form -->
+    <div class="contact-form">
+      <h2>Send Us a Message</h2>
+      <form action="#" method="POST">
+        {% csrf_token %}
+        
+        {% if messages %}
+          <div class="alert">
+            {% for message in messages %}
+              <p>{{ message }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+        <input type="text" name="name" placeholder="Your Name" value="{% if user.is_authenticated %}{{ user.get_full_name }}{% endif %}" required />
+        <input type="email" name="email" placeholder="Your Email" value="{% if user.is_authenticated %}{{ user.email }}{% endif %}" required />
+        <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <!-- Contact Details -->
+    <div class="contact-info">
+      <h2>Get in Touch</h2>
+      <p><strong>Address:</strong> {{ contact_info.address }}</p>
+      <p><strong>Phone:</strong> {{ contact_info.phone }}</p>
+      <p><strong>Email:</strong> {{ contact_info.email }}</p>
+      <p><strong>Open:</strong> {{ contact_info.hours }}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}Home | URSPC{% endblock %}
+
+{% block content %}
+<!-- Banner -->
+<section class="banner">
+  <div class="container">
+    <h1>Build Your Dream PC Today</h1>
+    <p>Shop high-performance components at unbeatable prices.</p>
+    <a href="{% url 'shop' %}" class="shop-now-btn">Shop Now</a>
+  </div>
+</section>
+
+<!-- Shop by Category Section -->
+<section class="categories">
+  <div class="container">
+    <h2 class="text-center mb-4">Shop by Category</h2>
+    <div id="categoryCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        {% for category in categories %}
+          <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            <div class="category-card text-center" style="background-image: url('{{ category.background.url }}'); background-size: cover; background-position: center;">
+              <div class="d-flex justify-content-center align-items-center h-100">
+                <h3 class="text-white text-shadow">{{ category.name }}</h3>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <!-- Carousel Controls -->
+      <button class="carousel-control-prev btn" type="button" data-bs-target="#categoryCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next btn" type="button" data-bs-target="#categoryCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products Carousel -->
+{% if featured_products.count > 1 %}
+  <section class="products">
+  <div class="container">
+    <h2>Featured Products</h2>
+    <div class="custom-carousel">
+      <div class="carousel-wrapper">
+        {% for product in featured_products %}
+          <div class="carousel-item">
+            <div class="product-card">
+              <img src="{{ product.image.url }}" alt="{{ product.name }}">
+              <h3>{{ product.name }}</h3>
+              <p>₱{{ product.price }}</p>
+              {% if user.is_authenticated %}
+                <!-- Add to Cart Form for Logged-in Users -->
+                <form method="POST" action="{% url 'add_to_cart' featured_products.first.id %}">
+                  {% csrf_token %}
+                  <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+                </form>
+              {% else %}
+                <!-- Redirect to Login for Non-Authenticated Users -->
+                <a href="{% url 'login' %}?next={% url 'home' %}" class="login-to-cart-btn">Log in to Add to Cart</a>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <!-- Carousel controls -->
+      <button class="carousel-control prev" onclick="moveSlide(-1)">&#10094;</button>
+      <button class="carousel-control next" onclick="moveSlide(1)">&#10095;</button>
+    </div>
+  </div>
+</section>
+
+{% elif featured_products.count == 1 %}
+  <section class="products">
+    <div class="container">
+      <h2>Featured Products</h2>
+      <div class="product-card">
+        <img src="{{ featured_products.first.image.url }}" alt="{{ featured_products.first.name }}">
+        <h3>{{ featured_products.first.name }}</h3>
+        <p>₱{{ featured_products.first.price }}</p>
+        {% if user.is_authenticated %}
+          <!-- Add to Cart Form for Logged-in Users -->
+          <form method="POST" action="{% url 'add_to_cart' featured_products.first.id %}">
+            {% csrf_token %}
+            <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+          </form>
+        {% else %}
+          <!-- Redirect to Login for Non-Authenticated Users -->
+          <a href="{% url 'login' %}?next={% url 'home' %}" class="login-to-cart-btn">Log in to Add to Cart</a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% else %}
+  <section class="products">
+    <div class="container">
+      <h2>Featured Products</h2>
+        <div class="no-products">
+          <p>No Featured Products at the moment. Please check back later!</p>
+        </div>
+    </div>
+  </section>
+{% endif %}
+
+<script>
+  let currentSlide = 0;
+
+  function moveSlide(step) {
+    const slides = document.querySelectorAll('.carousel-item');
+    const totalSlides = slides.length;
+
+    // Remove active class from the current slide
+    slides[currentSlide].classList.remove('active');
+
+    // Update the current slide index
+    currentSlide = (currentSlide + step + totalSlides) % totalSlides;
+
+    // Add active class to the new slide
+    slides[currentSlide].classList.add('active');
+  }
+</script>
+{% endblock %}

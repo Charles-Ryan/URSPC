@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="banner shop-banner">
+  <div class="container">
+    <h1>Shop All Products</h1>
+    <p>Browse our collection of the latest PC parts and accessories.</p>
+  </div>
+</section>
+
+<section class="filters">
+  <div class="container">
+    <h3>Filters</h3>
+    <div class="filter-bar">
+      <form method="GET" id="filterForm">
+        <select name="category" onchange="submitFilterForm()">
+          <option value="None" {% if not request.GET.category or request.GET.category == 'None' %} selected {% endif %}>
+            All Categories
+          </option>
+          {% for category in categories %}
+            <option value="{{ category.id }}" {% if category.id|stringformat:"s" == request.GET.category %} selected {% endif %}>
+              {{ category.name }}
+            </option>
+          {% endfor %}
+        </select>
+
+        <select name="sort_by_price" onchange="submitFilterForm()">
+          <option value="">Sort by: Default</option>
+          <option value="low_to_high" {% if request.GET.sort_by_price == 'low_to_high' %} selected {% endif %}>
+            Price: Low to High
+          </option>
+          <option value="high_to_low" {% if request.GET.sort_by_price == 'high_to_low' %} selected {% endif %}>
+            Price: High to Low
+          </option>
+        </select>
+      </form>
+
+      <form method="GET" action="{% url 'shop' %}">
+        {% if request.GET.search %}
+          <input type="hidden" name="search" value="{{ request.GET.search }}">
+        {% endif %}
+        <button type="submit" class="clear-btn">Clear Filters</button>
+      </form>
+
+      <form method="GET" id="searchForm" class="search-box" onsubmit="return prepareSearchForm()">
+        <input type="text" name="search" placeholder="Search products..." value="{{ request.GET.search }}">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="products">
+  <div class="container">
+    <div class="grid">
+      {% for product in products %}
+        <div class="product-card">
+          <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          <h3>{{ product.name }}</h3>
+          <p>₱{{ product.price }}</p>
+          {% if user.is_authenticated %}
+            <!-- Add to Cart Form for Logged-in Users -->
+            <form method="POST" action="{% url 'add_to_cart' product.id %}">
+              {% csrf_token %}
+              <button type="submit" class="add-to-cart-btn">Add to Cart</button>
+            </form>
+          {% else %}
+            <!-- Redirect to Login for Non-Authenticated Users -->
+            <a href="{% url 'login' %}?next={% url 'shop' %}" class="login-to-cart-btn">Log in to Add to Cart</a>
+          {% endif %}
+        </div>
+      {% empty %}
+        <div class="no-products">
+          <p class="no-products">No products available.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script>
+  function submitFilterForm() {
+    const filterForm = document.getElementById('filterForm');
+    const searchInput = document.querySelector('#searchForm input[name="search"]');
+    
+    if (searchInput && searchInput.value) {
+      let hiddenSearch = document.createElement('input');
+      hiddenSearch.type = 'hidden';
+      hiddenSearch.name = 'search';
+      hiddenSearch.value = searchInput.value;
+      filterForm.appendChild(hiddenSearch);
+    }
+
+    filterForm.submit();
+  }
+
+  function prepareSearchForm() {
+    const searchForm = document.getElementById('searchForm');
+    const category = document.querySelector('#filterForm select[name="category"]').value;
+    const sort = document.querySelector('#filterForm select[name="sort_by_price"]').value;
+
+    if (category && category !== "None") {
+      let hiddenCategory = document.createElement('input');
+      hiddenCategory.type = 'hidden';
+      hiddenCategory.name = 'category';
+      hiddenCategory.value = category;
+      searchForm.appendChild(hiddenCategory);
+    }
+
+    if (sort) {
+      let hiddenSort = document.createElement('input');
+      hiddenSort.type = 'hidden';
+      hiddenSort.name = 'sort_by_price';
+      hiddenSort.value = sort;
+      searchForm.appendChild(hiddenSort);
+    }
+
+    return true;
+  }
+</script>
+{% endblock %}

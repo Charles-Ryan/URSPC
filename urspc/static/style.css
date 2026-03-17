@@ -1,0 +1,1577 @@
+* {
+  transition: all 0.3s ease-in-out;
+  }
+
+  /* Default (Dark Theme) */
+  :root {
+    --background-color: #111;
+    --text-color: #fff;
+    --link-color: #ff6600;
+    --nav-background: #111;
+    --footer-background: #222;
+    --section-gap-color: #1a1a1a; /* Background color for gaps between sections */
+  }
+
+  /* Light Theme */
+  .light-theme {
+    --background-color: #f9f9f9;
+    --text-color: #333;
+    --link-color: #007bff;
+    --nav-background: #fff;
+    --footer-background: #ddd;
+    --section-gap-color: #eaeaea; /* Background color for gaps between sections */
+  }
+
+  /* Apply Variables */
+  body {
+    background-color: var(--background-color); /* Dynamic background color */
+    color: var(--text-color); /* Dynamic text color */
+    font-family: 'Segoe UI', sans-serif; /* Consistent font */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ensure the body takes up the full viewport height */
+  }
+
+  main {
+    flex-grow: 1;
+    padding-bottom: 60px;
+    background-color: var(--background-color); /* Dynamic background color */
+    color: var(--text-color);
+  }
+
+  h1, h2, h3 {
+    font-weight: bold;
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  /* Section Gaps */
+  section {
+    padding: 60px 0;
+    background-color: var(--section-gap-color); /* Dynamic background color for gaps */
+    border: 1px solid transparent; /* Debugging: Add a border to confirm styles are applied */
+  }
+
+  section:nth-child(even) {
+    background-color: var(--background-color); /* Alternate background for sections */
+  }
+
+  /* Header */
+  header {
+    background-color: var(--nav-background);
+    color: var(--text-color);
+    padding: 20px 0;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 10px 0;
+    position: relative;
+  }
+
+  .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--text-color);
+    text-decoration: none;
+  }
+
+  .nav-center {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-grow: 1;
+  }
+
+  .nav-links {
+    left: 2%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-grow: 1;
+  }
+
+  .nav ul {
+    list-style: none;
+    margin: 0;
+  }
+
+  .nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+  }
+
+  .nav a:hover {
+    color: var(--link-color);
+  }
+
+  .nav-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .nav-right li {
+    list-style: none;
+  }
+
+  .nav-right a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 24px;
+    transition: color 0.3s ease;
+  }
+
+  .nav-right a:hover {
+    color: var(--link-color);
+  }
+
+  /* Footer */
+  footer {
+    background-color: var(--footer-background);
+    color: var(--text-color);
+    text-align: center;
+    padding: 30px 0;
+    font-size: 14px;
+  }
+
+  footer a {
+    color: var(--link-color);
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    color: var(--text-color);
+  }
+
+  /* Theme Toggle Button */
+  .theme-toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    color: var(--text-color);
+    transition: color 0.3s ease;
+  }
+
+  .theme-toggle-btn:hover {
+    color: var(--link-color);
+  }
+
+  /* Philippine Time Display */
+  #philippine-time {
+    position: static;
+    color: var(--text-color);
+    font-size: 16px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* Messages */
+  .messages {
+    padding: 10px;
+    margin: 10px 0;
+  }
+
+  .alert {
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+  }
+
+  .alert-success {
+    background-color: #4caf50;
+    color: white;
+  }
+
+  /* Banner Section */
+  .banner {
+    background-color: var(--nav-background); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    text-align: center;
+    padding: 100px 20px;
+  }
+
+  .banner h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    animation: fadeInDown 1s ease-in-out;
+  }
+
+  .banner p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    animation: fadeInUp 1s ease-in-out;
+  }
+
+  /* Shop Now Button */
+  .shop-now-btn {
+    padding: 10px 15px;
+    background-color: var(--link-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  }
+
+  .shop-now-btn:hover {
+    background-color: var(--text-color); /* Invert colors on hover */
+    color: var(--background-color); /* Use theme variable */
+    transform: translateY(-2px); /* Slight lift effect */
+  }
+
+  /* Categories Section */
+  .categories {
+    padding: 60px 0;
+    background-color: var(--section-gap-color); /* Use theme variable */
+    margin-bottom: 60px;
+  }
+
+  .categories h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+  }
+
+  .category-card {
+    height: 300px;
+    color: var(--text-color); /* Use theme variable */
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    background-color: var(--nav-background); /* Use theme variable */
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.3s ease;
+  }
+
+  .category-card:hover {
+    transform: scale(1.05);
+  }
+
+  .category-card h3 {
+    font-size: 24px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 5px;
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  /* Carousel Wrapper */
+  .custom-carousel {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .carousel-wrapper {
+    display: flex;
+    gap: 20px; /* Add spacing between items */
+    transition: transform 0.5s ease;
+  }
+
+  .carousel-item {
+    flex: 0 0 calc(12.5% - 20px); /* Display 8 items at once with spacing */
+    text-align: center;
+    display: block;
+    background-color: var(--background-color); /* Use theme variable */
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .carousel-item img {
+    width: 100%;
+    height: 120px; /* Smaller height for boxy shape */
+    object-fit: contain; /* Ensure the image fits within the box */
+    border-radius: 10px 10px 0 0;
+  }
+
+  .carousel-item h3 {
+    font-size: 0.9rem;
+    margin: 10px 0;
+    color: var(--text-color); /* Use theme variable */
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+
+  .carousel-item:hover {
+    transform: translateY(-5px); /* Slight lift effect */
+    transition: transform 0.3s ease;
+  }
+
+  /* Carousel Controls */
+  .carousel-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: var(--text-color); /* Use theme variable */
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+  }
+
+  .carousel-control.prev {
+    left: 10px;
+  }
+
+  .carousel-control.next {
+    right: 10px;
+  }
+
+  /* Products Section */
+  .products {
+    padding: 60px 0;
+    background-color: var(--section-gap-color); /* Use theme variable */
+  }
+
+  .products h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .product-card {
+    background-color: var(--nav-background); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .product-card img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+    border-radius: 5px;
+  }
+
+  .product-card h3 {
+    font-size: 1.2rem;
+    margin: 10px 0;
+    background: none; /* Remove background */
+    color: var(--text-color); /* Use theme variable for text color */
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5); /* Add subtle text shadow for readability */
+  }
+
+  .product-card p {
+    font-size: 1rem;
+    margin: 10px 0;
+  }
+
+  /* Add to Cart Button */
+  .add-to-cart-btn {
+    padding: 10px 15px;
+    background-color: var(--link-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  }
+
+  .add-to-cart-btn:hover {
+    background-color: var(--text-color); /* Invert colors on hover */
+    color: var(--background-color); /* Use theme variable */
+    transform: translateY(-2px); /* Slight lift effect */
+  }
+
+  /* Button Hover Animation */
+  .btn, .shop-now-btn, .add-to-cart-btn, .login-to-cart-btn {
+    transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  }
+
+  .btn:hover, .shop-now-btn:hover, .add-to-cart-btn:hover, .login-to-cart-btn:hover {
+    transform: translateY(-2px); /* Slight lift effect */
+    background-color: var(--text-color); /* Invert colors on hover */
+    color: var(--background-color); /* Use theme variable */
+  }
+
+  /* Hamburger Icon Animation */
+  .hamburger span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: var(--text-color);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .hamburger:hover span {
+    background-color: var(--link-color);
+  }
+
+  /* Login to Add to Cart Button */
+  .login-to-cart-btn {
+    padding: 10px 15px;
+    background-color: var(--link-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  }
+
+  .login-to-cart-btn:hover {
+    background-color: var(--text-color); /* Invert colors on hover */
+    color: var(--background-color); /* Use theme variable */
+    transform: translateY(-2px); /* Slight lift effect */
+  }
+
+  .no-products {
+    text-align: center;
+    font-size: 18px;
+    color: var(--text-color); /* Use theme variable */
+    padding: 40px 0;
+  }
+
+  /* Shop Page Banner */
+  .banner.shop-banner {
+    background-color: var(--nav-background); /* Use theme variable */
+    padding: 60px 0;
+    color: var(--text-color); /* Use theme variable */
+    text-align: center;
+  }
+
+  .banner.shop-banner h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+  }
+
+  /* Filters Section */
+  .filters {
+    background-color: var(--section-gap-color); /* Use theme variable */
+    padding: 20px 0;
+  }
+
+  .filter-bar {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    justify-content: flex-start;
+  }
+
+  .filter-bar select {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: var(--background-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .filter-bar select:focus {
+    outline: none;
+    border-color: var(--link-color); /* Highlight on focus */
+  }
+
+  /* Search Box */
+  .search-box {
+    display: flex;
+    flex-grow: 1;
+    max-width: 300px;
+    margin-left: auto;
+  }
+
+  .search-box input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px 0 0 5px;
+    width: 100%;
+    background-color: var(--background-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .search-box input[type="text"]:focus {
+    outline: none;
+    border-color: var(--link-color); /* Highlight on focus */
+  }
+
+  .search-box button {
+    padding: 10px 15px;
+    border: none;
+    background-color: var(--link-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    font-weight: bold;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .search-box button:hover {
+    background-color: var(--text-color); /* Invert colors on hover */
+    color: var(--background-color); /* Use theme variable */
+  }
+
+  /* Clear Button */
+  .clear-btn {
+    padding: 10px 15px;
+    margin-left: 10px;
+    background-color: var(--link-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .clear-btn:hover {
+    background-color: var(--text-color); /* Invert colors on hover */
+    color: var(--background-color); /* Use theme variable */
+  }
+
+  /* Products Section */
+  .products {
+    padding: 60px 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+  }
+
+  .product-card {
+    background-color: var(--background-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .product-card img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+  }
+
+  .product-card h3 {
+    font-size: 1.2rem;
+    margin: 10px 0;
+  }
+
+  .product-card p {
+    font-size: 1rem;
+    margin: 10px 0;
+  }
+
+  /* Services Page Banner */
+  .banner.service-banner {
+    background-color: var(--nav-background); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .banner.service-banner h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+  }
+
+  .banner.service-banner p {
+    font-size: 18px;
+    margin-bottom: 0;
+  }
+
+  /* Services Section */
+  .services {
+    padding: 60px 20px;
+    background-color: var(--section-gap-color); /* Use theme variable */
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  /* Service Card */
+  .service-card {
+    background: var(--background-color); /* Dynamic background color */
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+  }
+
+  .service-card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: var(--link-color); /* Dynamic link color */
+  }
+
+  .service-card p {
+    font-size: 16px;
+    color: var(--text-color); /* Dynamic text color */
+    line-height: 1.6;
+  }
+
+  .service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  /* About Page Banner */
+  .banner.about-banner {
+    background-color: var(--nav-background); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .banner.about-banner h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+  }
+
+  /* About Content Section */
+  .about-content {
+    padding: 60px 20px;
+    background-color: var(--background-color); /* Use theme variable */
+  }
+
+  .about-content h2 {
+    font-size: 24px;
+    color: var(--link-color); /* Use theme variable */
+    margin-bottom: 15px;
+  }
+
+  .about-text,
+  .about-mission,
+  .about-values {
+    margin-bottom: 40px;
+  }
+
+  .about-values ul {
+    list-style: disc inside;
+    padding-left: 20px;
+  }
+
+  .about-values li {
+    margin-bottom: 10px;
+  }
+
+  /* Contact Page Banner */
+  .banner.contact-banner {
+    background-color: var(--nav-background); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .banner.contact-banner h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+  }
+
+  /* Contact Section */
+  .contact-section {
+    padding: 60px 20px;
+    background-color: var(--background-color); /* Use theme variable */
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+  }
+
+  /* Contact Form */
+  .contact-form form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: var(--background-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--link-color); /* Highlight on focus */
+  }
+
+  .contact-form button {
+    padding: 12px;
+    border: none;
+    background-color: var(--link-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .contact-form button:hover {
+    background-color: var(--text-color); /* Invert colors on hover */
+    color: var(--background-color); /* Use theme variable */
+  }
+
+  /* Contact Info */
+  .contact-info h2 {
+    color: var(--link-color); /* Use theme variable */
+    margin-bottom: 15px;
+  }
+
+  .contact-info p {
+    margin-bottom: 10px;
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  /* Cart Section */
+  .cart-container {
+    padding: 60px 0;
+    background-color: var(--section-gap-color); /* Use theme variable */
+  }
+
+  .cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .cart-header h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--text-color); /* Use theme variable */
+    margin: 0;
+  }
+
+  .cart-total {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--text-color); /* Use theme variable */
+    text-align: right;
+  }
+
+  /* Cart Table */
+  .cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+  }
+
+  .cart-table th,
+  .cart-table td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .cart-table th {
+    background-color: var(--link-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    font-weight: bold;
+  }
+
+  .cart-table img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 5px;
+  }
+
+  /* Cart Actions */
+  .cart-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+  }
+
+  .cart-actions .btn {
+    padding: 10px 20px;
+    background-color: var(--link-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+  }
+
+  .cart-actions .btn:hover {
+    background-color: var(--text-color); /* Invert colors on hover */
+    color: var(--background-color); /* Use theme variable */
+  }
+
+  /* Empty Cart */
+  .empty-cart {
+    text-align: center;
+    font-size: 18px;
+    color: var(--text-color); /* Use theme variable */
+    margin-top: 30px;
+  }
+
+  .empty-cart a {
+    color: var(--link-color); /* Use theme variable */
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .empty-cart a:hover {
+    text-decoration: underline;
+  }
+
+  .remove-btn {
+    background-color: var(--background-color);
+    color:var(--text-color);
+  }
+
+  .quantity-input {
+    background-color: var(--background-color);
+    color:var(--text-color);
+  }
+
+  /* Checkout Section */
+  .checkout {
+    padding: 60px 20px;
+    background-color: var(--background-color); /* Use theme variable */
+  }
+
+  .checkout h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .checkout h3 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .checkout .form-label {
+    font-weight: bold;
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .checkout .form-control {
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    background-color: var(--background-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .checkout .form-control:focus {
+    outline: none;
+    border-color: var(--link-color); /* Highlight on focus */
+  }
+
+  .checkout .btn-primary {
+    background-color: var(--link-color); /* Use theme variable */
+    border: none;
+    padding: 12px 20px;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .checkout .btn-primary:hover {
+    background-color: var(--text-color); /* Invert colors on hover */
+    color: var(--background-color); /* Use theme variable */
+  }
+
+  .list-group-item {
+    border: var(--background-color);
+    border-radius: 5px;
+    background-color: var(--background-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px; /* Add spacing between items */
+  }
+
+  .list-group-item strong {
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .product-image {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 10px;
+  }
+
+  /* Order Summary List */
+  .list-group {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Product Image in Order Summary */
+  .product-image {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 10px;
+  }
+
+  /* Order Success Section */
+  .order-success {
+    padding: 60px 20px;
+    background-color: var(--background-color); /* Use theme variable */
+    text-align: center;
+  }
+
+  .order-success h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: var(--link-color); /* Use theme variable */
+  }
+
+  .order-success p {
+    font-size: 18px;
+    color: var(--text-color); /* Use theme variable */
+    margin-bottom: 30px;
+  }
+
+  .order-success .btn-primary {
+    background-color: var(--link-color); /* Use theme variable */
+    border: none;
+    padding: 12px 20px;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .order-success .btn-primary:hover {
+    background-color: var(--text-color); /* Invert colors on hover */
+    color: var(--background-color); /* Use theme variable */
+  }
+
+  /* Profile Section */
+  .profile-section {
+    padding: 60px 20px;
+    background-color: var(--background-color); /* Use theme variable */
+    text-align: center;
+  }
+
+  .profile-section h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: var(--link-color); /* Use theme variable */
+  }
+
+  .profile-section .details {
+    margin-top: 20px;
+    text-align: left;
+    display: inline-block;
+  }
+
+  .profile-section .details p {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  /* Profile Buttons */
+  .profile-section .buttons {
+    margin-top: 30px;
+  }
+
+  .profile-section .buttons a,
+  .profile-section .buttons .button {
+    display: inline-block;
+    padding: 12px 30px;
+    margin: 0 10px;
+    background-color: var(--link-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .profile-section .buttons a:hover,
+  .profile-section .buttons .button:hover {
+    background-color: var(--text-color); /* Invert colors on hover */
+    color: var(--background-color); /* Use theme variable */
+  }
+
+  .profile-section .buttons form {
+    display: inline;
+  }
+
+  /* Edit Profile Section */
+  .edit-profile-section {
+    padding: 60px 20px;
+    background-color: var(--background-color); /* Use theme variable */
+    text-align: center;
+  }
+
+  .edit-profile-section h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: var(--link-color); /* Use theme variable */
+  }
+
+  .edit-profile-section form {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .edit-profile-section form .form-group {
+    margin-bottom: 15px;
+  }
+
+  .edit-profile-section form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .edit-profile-section form input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: var(--background-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .edit-profile-section form input:focus {
+    outline: none;
+    border-color: var(--link-color); /* Highlight on focus */
+  }
+
+  .edit-profile-section form button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--link-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 20px;
+  }
+
+  .edit-profile-section form button:hover {
+    background-color: var(--text-color); /* Invert colors on hover */
+    color: var(--background-color); /* Use theme variable */
+  }
+
+  .edit-profile-section h2 {
+    margin-top: 30px;
+    font-size: 24px;
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  /* Login Section */
+  .login-section {
+    padding: 60px 20px;
+    background-color: var(--background-color); /* Use theme variable */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+  }
+
+  /* Login Box */
+  .login-box {
+    max-width: 400px;
+    width: 100%;
+    background-color: var(--background-color); /* Use theme variable */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .login-box h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    color: var(--link-color); /* Use theme variable */
+    font-weight: 600;
+  }
+
+  .login-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: var(--background-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .login-box input:focus {
+    outline: none;
+    border-color: var(--link-color); /* Highlight on focus */
+  }
+
+  .login-box button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: var(--link-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .login-box button:hover {
+    background-color: var(--text-color); /* Invert colors on hover */
+    color: var(--background-color); /* Use theme variable */
+  }
+
+  .login-box .signup-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+
+  .login-box .signup-link a {
+    color: var(--link-color); /* Use theme variable */
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .login-box .signup-link a:hover {
+    text-decoration: underline;
+  }
+
+  /* Signup Section */
+  .signup-section {
+    padding: 60px 20px;
+    background-color: var(--background-color); /* Use theme variable */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+  }
+
+  /* Signup Box */
+  .signup-box {
+    max-width: 400px;
+    width: 100%;
+    background-color: var(--background-color); /* Use theme variable */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .signup-box h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    color: var(--link-color); /* Use theme variable */
+    font-weight: 600;
+  }
+
+  .signup-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: var(--background-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+  }
+
+  .signup-box input:focus {
+    outline: none;
+    border-color: var(--link-color); /* Highlight on focus */
+  }
+
+  .signup-box button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background-color: var(--link-color); /* Use theme variable */
+    color: var(--text-color); /* Use theme variable */
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .signup-box button:hover {
+    background-color: var(--text-color); /* Invert colors on hover */
+    color: var(--background-color); /* Use theme variable */
+  }
+
+  .signup-box .login-link {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+
+  .signup-box .login-link a {
+    color: var(--link-color); /* Use theme variable */
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .signup-box .login-link a:hover {
+    text-decoration: underline;
+  }
+
+  /* Hamburger Icon */
+  .hamburger {
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 20px;
+    cursor: pointer;
+  }
+
+  .hamburger span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: var(--text-color);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  /* Show Hamburger Icon on Small Screens */
+  @media (max-width: 768px) {
+    .hamburger {
+      display: flex;
+      left: 0px;
+    }
+
+    .nav-links {
+      display: none; /* Hide navigation links by default */
+      flex-direction: column;
+      position: absolute;
+      top: 60px; /* Adjust based on your header height */
+      left: 0;
+      width: 100%;
+      background-color: var(--nav-background);
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+
+    .nav-links ul {
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .nav-links a {
+      font-size: 18px;
+      text-align: center;
+      padding: 10px 0;
+      display: block;
+    }
+
+    .nav-links.show {
+      display: flex; /* Show navigation links when toggled */
+    }
+  }
+
+  /* General Mobile Styles */
+  @media (max-width: 768px) {
+    .logo {
+      position: absolute; /* Position the logo absolutely */
+      top: 10px; /* Add spacing from the top */
+      left: 10px; /* Add spacing from the left */
+      font-size: 20px; /* Adjust font size for smaller screens */
+    }
+
+    /* Navigation Bar */
+    .nav {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 10px;
+      padding-top: 50px;
+    }
+
+    .nav-center {
+      position: static;
+      transform: none;
+      margin-top: 10px;
+    }
+
+    .nav ul {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nav-right {
+      margin-top: 10px;
+    }
+
+    /* Banner Section */
+    .banner {
+      padding: 40px 20px;
+    }
+
+    .banner h1 {
+      font-size: 32px;
+    }
+
+    .banner p {
+      font-size: 16px;
+    }
+
+    /* Grid Layouts */
+    .grid {
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+
+    /* Product Cards */
+    .product-card {
+      padding: 15px;
+    }
+
+    .product-card h3 {
+      font-size: 1rem;
+    }
+
+    .product-card p {
+      font-size: 0.9rem;
+    }
+
+    /* Forms */
+    .form-control {
+      font-size: 14px;
+      padding: 8px;
+    }
+
+    .btn {
+      font-size: 14px;
+      padding: 10px;
+    }
+
+    /* Footer */
+    footer {
+      font-size: 12px;
+      padding: 20px 0;
+    }
+  }
+
+  /* Extra Small Devices (max-width: 480px) */
+  @media (max-width: 480px) {
+    /* Navigation Bar */
+    .nav {
+      align-items: center;
+    }
+
+    .nav ul {
+      gap: 5px;
+    }
+
+    .nav a {
+      font-size: 14px;
+    }
+
+    /* Banner Section */
+    .banner h1 {
+      font-size: 28px;
+    }
+
+    .banner p {
+      font-size: 14px;
+    }
+
+    /* Product Cards */
+    .product-card h3 {
+      font-size: 0.9rem;
+    }
+
+    .product-card p {
+      font-size: 0.8rem;
+    }
+
+    /* Buttons */
+    .btn {
+      font-size: 12px;
+      padding: 8px;
+    }
+
+    /* Forms */
+    .form-control {
+      font-size: 12px;
+      padding: 6px;
+    }
+
+    /* Footer */
+    footer {
+      font-size: 10px;
+    }
+  }
+
+    /* Keyframes for Banner Text */
+  @keyframes fadeInDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Password Reset Section */
+.password-reset-section,
+.password-reset-done-section,
+.password-reset-confirm-section,
+.password-reset-complete-section {
+  padding: 60px 20px;
+  background-color: var(--background-color); /* Use theme variable */
+  text-align: center;
+}
+
+.password-reset-box,
+.password-reset-done-box,
+.password-reset-confirm-box,
+.password-reset-complete-box {
+  max-width: 400px;
+  margin: 0 auto;
+  background-color: var(--nav-background); /* Use theme variable */
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.password-reset-box h2,
+.password-reset-done-box h2,
+.password-reset-confirm-box h2,
+.password-reset-complete-box h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: var(--link-color); /* Use theme variable */
+}
+
+.password-reset-box p,
+.password-reset-done-box p,
+.password-reset-confirm-box p,
+.password-reset-complete-box p {
+  font-size: 16px;
+  color: var(--text-color); /* Use theme variable */
+  margin-bottom: 20px;
+}
+
+.password-reset-box form button,
+.password-reset-done-box a,
+.password-reset-confirm-box button,
+.password-reset-complete-box a {
+  display: inline-block;
+  padding: 12px 20px;
+  background-color: var(--link-color); /* Use theme variable */
+  color: var(--text-color); /* Use theme variable */
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.password-reset-box form button:hover,
+.password-reset-done-box a:hover,
+.password-reset-confirm-box button:hover,
+.password-reset-complete-box a:hover {
+  background-color: var(--text-color); /* Invert colors on hover */
+  color: var(--background-color); /* Use theme variable */
+}

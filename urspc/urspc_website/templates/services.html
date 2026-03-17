@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Services | URSPC{% endblock %}
+
+{% block content %}
+<section class="banner service-banner">
+  <div class="container">
+    <h1>Our Services</h1>
+    <p>Expert solutions for all your tech needs</p>
+  </div>
+</section>
+
+<section class="services">
+  <div class="container">
+    <div class="grid services-grid">
+      {% for service in services %}
+        <div class="service-card">
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+        </div>
+      {% empty %}
+        <div class="no-products">
+          <p>No Services Available at the moment.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

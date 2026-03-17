@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Order Success | URSPC{% endblock %}
+
+{% block content %}
+<section class="order-success">
+  <div class="container">
+    <h2>Thank You for Your Order!</h2>
+    <p>Your order has been placed successfully. We will contact you soon.</p>
+    <a href="{% url 'shop' %}" class="btn btn-primary">Continue Shopping</a>
+  </div>
+</section>
+{% endblock %}

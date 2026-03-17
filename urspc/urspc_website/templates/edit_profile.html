@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile - URSPC{% endblock %}
+
+{% block content %}
+<section class="edit-profile-section">
+  <h1>Edit Your Profile</h1>
+  <form method="POST">
+    {% csrf_token %}
+    {{ user_form.as_p }}
+    {{ profile_form.as_p }}
+    {{ password_form.as_p }}
+    <button type="submit">Save Changes</button>
+  </form>
+</section>
+{% endblock %}

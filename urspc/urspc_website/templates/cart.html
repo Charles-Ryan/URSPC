@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Cart | URSPC{% endblock %}
+
+{% block content %}
+<!-- Cart Section -->
+<section class="cart-container">
+  <div class="container">
+    <div class="cart-header">
+      <h2><i class="fas fa-cart-shopping"></i> Your Cart</h2>
+      <div class="cart-total">
+        Grand Total: ₱<span id="grand-total">0.00</span>
+      </div>
+    </div>
+    {% if cart_items %}
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in cart_items %}
+            <tr data-product-id="{{ item.product.id }}">
+              <td><img src="{{ item.product.image.url }}" alt="{{ item.product.name }}"></td>
+              <td>{{ item.product.name }}</td>
+              <td>₱<span class="product-price">{{ item.product.price|floatformat:2 }}</span></td>
+              <td>
+                <input type="number" class="quantity-input" value="{{ item.quantity }}" min="1" style="width: 60px;">
+              </td>
+              <td>₱<span class="item-total">{{ item.product.price|floatformat:2 }}</span></td>
+              <td>
+                <form method="POST" action="{% url 'remove_from_cart' item.product.id %}">
+                  {% csrf_token %}
+                  <button type="submit" class="remove-btn">Remove</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="cart-actions">
+        <a href="{% url 'shop' %}" class="btn">Continue Shopping</a>
+        <a href="{% url 'checkout' %}" class="btn">Checkout</a>
+      </div>
+    {% else %}
+      <div class="empty-cart">
+        <p>Your cart is empty. <a href="{% url 'shop' %}">Start shopping now!</a></p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const quantityInputs = document.querySelectorAll('.quantity-input');
+    const grandTotalElement = document.getElementById('grand-total');
+
+    function updateGrandTotal() {
+      let grandTotal = 0;
+      document.querySelectorAll('.item-total').forEach(itemTotal => {
+        grandTotal += parseFloat(itemTotal.textContent.replace(/₱/, ''));
+      });
+      grandTotalElement.textContent = grandTotal.toFixed(2);
+    }
+
+    quantityInputs.forEach(input => {
+      input.addEventListener('input', function () {
+        const row = this.closest('tr');
+        const price = parseFloat(row.querySelector('.product-price').textContent);
+        const quantity = parseInt(this.value);
+        const itemTotalElement = row.querySelector('.item-total');
+
+        // Update the total for this item
+        const itemTotal = price * quantity;
+        itemTotalElement.textContent = itemTotal.toFixed(2);
+
+        // Update the grand total
+        updateGrandTotal();
+      });
+    });
+
+    // Initialize the grand total on page load
+    updateGrandTotal();
+  });
+</script>
+{% endblock %}

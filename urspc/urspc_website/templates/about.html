@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ about.title }} - URSPC{% endblock %}
+
+{% block content %}
+<section class="banner about-banner">
+  <div class="container">
+    <h1>{{ about.title }}</h1>
+    <p>{{ about.subtitle }}</p>
+  </div>
+</section>
+
+<section class="about-content">
+  <div class="container">
+    <div class="about-text">
+      <h2>Who We Are</h2>
+      <p>{{ about.who_we_are|linebreaks }}</p>
+    </div>
+
+    <div class="about-mission">
+      <h2>Our Mission</h2>
+      <p>{{ about.mission|linebreaks }}</p>
+    </div>
+
+    <div class="about-values">
+      <h2>What We Stand For</h2>
+      <p>{{ about.values|linebreaks }}</p>
+      <ul>
+        {% for value in about.values_list %}
+          <li>{{ value }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

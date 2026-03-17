@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Login - URSPC{% endblock %}
+
+{% block content %}
+<section class="login-section">
+  <div class="login-box">
+    <h2>Welcome Back</h2>
+    <form action="{% url 'login' %}" method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Login</button>
+    </form>
+    <div class="forgot-password-link">
+      <p><a href="{% url 'password_reset' %}">Forgot your password?</a></p>
+    </div>
+    <div class="signup-link">
+      <p>Don't have an account? <a href="{% url 'signup' %}">Sign up here</a>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
